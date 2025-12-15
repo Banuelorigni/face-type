@@ -1,0 +1,108 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                 CALIBRATION QUICK REFERENCE                   ║
+╚═══════════════════════════════════════════════════════════════╝
+
+🎯 RUN CALIBRATION TOOL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  python calibrate.py
+
+  This will show you exactly what needs adjustment!
+
+⚙️ ADJUSTMENTS IN config.py
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Problem: CURSOR DOESN'T REACH EDGES
+┌─────────────────────────────────────────────────────────────┐
+│ GAZE_GAIN_X = 1.8  # Increase from 1.5                      │
+│ GAZE_GAIN_Y = 1.8                                           │
+└─────────────────────────────────────────────────────────────┘
+
+Problem: CURSOR OVERSHOOTS EDGES
+┌─────────────────────────────────────────────────────────────┐
+│ GAZE_GAIN_X = 1.2  # Decrease from 1.5                      │
+│ GAZE_GAIN_Y = 1.2                                           │
+└─────────────────────────────────────────────────────────────┘
+
+Problem: CURSOR ALWAYS TOO FAR LEFT
+┌─────────────────────────────────────────────────────────────┐
+│ GAZE_OFFSET_X = 0.1  # Shift cursor right                   │
+└─────────────────────────────────────────────────────────────┘
+
+Problem: CURSOR ALWAYS TOO FAR RIGHT
+┌─────────────────────────────────────────────────────────────┐
+│ GAZE_OFFSET_X = -0.1  # Shift cursor left                   │
+└─────────────────────────────────────────────────────────────┘
+
+Problem: CURSOR ALWAYS TOO HIGH
+┌─────────────────────────────────────────────────────────────┐
+│ GAZE_OFFSET_Y = -0.1  # Shift cursor down                   │
+└─────────────────────────────────────────────────────────────┘
+
+Problem: CURSOR ALWAYS TOO LOW
+┌─────────────────────────────────────────────────────────────┐
+│ GAZE_OFFSET_Y = 0.1  # Shift cursor up                      │
+└─────────────────────────────────────────────────────────────┘
+
+Problem: CURSOR TOO JITTERY/JUMPY
+┌─────────────────────────────────────────────────────────────┐
+│ SMOOTHING_FACTOR = 0.5  # Increase from 0.4                 │
+└─────────────────────────────────────────────────────────────┘
+
+Problem: CURSOR TOO SLOW/LAGGY
+┌─────────────────────────────────────────────────────────────┐
+│ SMOOTHING_FACTOR = 0.3  # Decrease from 0.4                 │
+└─────────────────────────────────────────────────────────────┘
+
+📊 TYPICAL VALUES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Good Starting Point:
+  GAZE_GAIN_X = 1.5
+  GAZE_GAIN_Y = 1.5
+  GAZE_OFFSET_X = 0.0
+  GAZE_OFFSET_Y = 0.0
+  SMOOTHING_FACTOR = 0.4
+
+For More Range (eyes move more):
+  GAZE_GAIN_X = 1.8
+  GAZE_GAIN_Y = 1.8
+
+For More Stability (less jitter):
+  SMOOTHING_FACTOR = 0.5
+
+For More Responsiveness:
+  SMOOTHING_FACTOR = 0.3
+
+🔄 CALIBRATION PROCESS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Run: python calibrate.py
+2. Look at green target circles
+3. Note where yellow cursor appears vs. target
+4. Adjust values in config.py based on observations
+5. Save config.py
+6. Run calibrate.py again
+7. Repeat until accurate
+8. Test with: python main.py
+
+💡 TIPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• Make one adjustment at a time
+• Start with GAIN if cursor doesn't reach edges
+• Use OFFSET if cursor is consistently off in one direction
+• Adjust SMOOTHING last for feel preference
+• Typical GAIN range: 1.2 - 2.0
+• Typical OFFSET range: -0.2 to +0.2
+• Good lighting improves accuracy significantly!
+
+🎯 AFTER CALIBRATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Test your calibration:
+  python main.py
+
+Try typing: HELLO WORLD
+
+If you can accurately hit the keys you want, you're done! ✅
+

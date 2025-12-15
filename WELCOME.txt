@@ -1,0 +1,147 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║              👀  Welcome to Face-Type!  ⌨️                    ║
+║                                                               ║
+║         Eye Tracking + Gaze Typing = Hands-Free Input        ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+🚀 QUICK START
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Install dependencies:
+   pip install -r requirements.txt
+
+2. Test your camera:
+   python test_camera.py
+
+3. Launch Face-Type:
+   python main.py
+   (or simply: ./run.sh)
+
+4. Look at keys for 1.5 seconds to type!
+
+
+📚 DOCUMENTATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+→ New user?        Read QUICKSTART.md
+→ Need help?       Read USAGE_GUIDE.md  
+→ Full details?    Read README.md
+→ All docs?        Read INDEX.md
+→ Technical info?  Read ARCHITECTURE.md
+
+
+🎯 HOW IT WORKS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Your webcam captures video of your face
+2. MediaPipe detects 468 facial landmarks
+3. Iris tracking determines where you're looking
+4. Virtual keyboard shows where your gaze is (yellow cursor)
+5. Look at a key for 1.5 seconds → it types automatically!
+
+
+✨ KEY FEATURES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Real-time eye tracking (20-30 FPS)
+✓ Full QWERTY keyboard layout
+✓ Visual feedback (keys change color as you gaze)
+✓ Configurable dwell time
+✓ Camera preview with debug info
+✓ Special keys: SPACE, BACKSPACE, CLEAR
+✓ Fully customizable via config.py
+
+
+🎮 CONTROLS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+c     Toggle camera preview
+q     Quit application
+ESC   Quit application
+
+
+💡 TIPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• Sit 50-70cm from your webcam
+• Use good front lighting
+• Keep your head relatively still
+• Look at the center of keys
+• Hold your gaze steady for full 1.5 seconds
+• Practice makes perfect!
+
+
+🐛 TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Camera won't open?
+  → Close other apps using webcam
+  → Check camera permissions
+
+No face detected?
+  → Improve lighting
+  → Move closer to camera
+  → Center your face in frame
+
+Keys not activating?
+  → Look directly at key center
+  → Hold gaze completely still
+  → Wait full 1.5 seconds
+
+Poor tracking?
+  → Adjust distance from camera
+  → Improve lighting on face
+  → Ensure eyes are clearly visible
+
+
+📦 REQUIREMENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• Python 3.8+
+• Webcam
+• opencv-python (4.8.1.78)
+• mediapipe (0.10.8)
+• numpy (1.24.3)
+
+
+🌟 WHAT TO EXPECT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+First time:     5-10 WPM
+With practice:  10-15 WPM
+Experienced:    15-20+ WPM
+
+
+🎯 YOUR FIRST GOAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Try typing: HELLO WORLD
+
+Success? Congratulations! You've just typed with your eyes! 🎉
+
+
+📞 NEED MORE HELP?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+All documentation is in this folder:
+
+INDEX.md .............. Documentation index
+QUICKSTART.md ......... 2-minute setup guide
+USAGE_GUIDE.md ........ Complete tutorial
+README.md ............. Full documentation
+ARCHITECTURE.md ....... Technical details
+PROJECT_SUMMARY.md .... Project overview
+
+
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║              Ready to type with your eyes?                    ║
+║                                                               ║
+║                    python main.py                             ║
+║                                                               ║
+║                   Happy Gazing! 👀✨                          ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
