@@ -1,10 +1,26 @@
 """
-Eye tracking module using MediaPipe Face Mesh
-Detects facial landmarks and calculates gaze direction
+Head/Face tracking module using MediaPipe Face Mesh
+Detects facial landmarks and tracks head position for cursor control
 """
 import cv2
 import mediapipe as mp
 import numpy as np
+
+# Import config values with fallback defaults
+try:
+    from config import (
+        SMOOTHING_FACTOR, 
+        GAZE_GAIN_X, 
+        GAZE_GAIN_Y, 
+        GAZE_OFFSET_X, 
+        GAZE_OFFSET_Y
+    )
+except ImportError:
+    SMOOTHING_FACTOR = 0.3
+    GAZE_GAIN_X = 1.5
+    GAZE_GAIN_Y = 1.5
+    GAZE_OFFSET_X = 0.0
+    GAZE_OFFSET_Y = 0.0
 
 
 class EyeTracker:
@@ -17,15 +33,24 @@ class EyeTracker:
             min_tracking_confidence=0.5
         )
         
-        # Key landmark indices for eyes
-        self.LEFT_EYE = [362, 385, 387, 263, 373, 380]
-        self.RIGHT_EYE = [33, 160, 158, 133, 153, 144]
-        self.LEFT_IRIS = [474, 475, 476, 477]
-        self.RIGHT_IRIS = [469, 470, 471, 472]
+        # Key landmark for head tracking
+        # Using nose tip (landmark 1) as the primary tracking point
+        self.NOSE_TIP = 1
+        
+        # Initialize calibration attributes (used by calibrate.py)
+        self.smoothing_factor = SMOOTHING_FACTOR
+        self.gain_x = GAZE_GAIN_X
+        self.gain_y = GAZE_GAIN_Y
+        self.offset_x = GAZE_OFFSET_X
+        self.offset_y = GAZE_OFFSET_Y
+        
+        # Previous gaze for smoothing
+        self.prev_gaze = None
         
     def get_eye_position(self, frame):
         """
-        Process frame and return gaze coordinates
+        Process frame and return head position coordinates
+        Now tracks head/face position instead of eye gaze for more reliable control
         Returns: (x, y) normalized coordinates (0-1 range) or None if no face detected
         """
         rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
@@ -37,52 +62,52 @@ class EyeTracker:
         face_landmarks = results.multi_face_landmarks[0]
         h, w = frame.shape[:2]
         
-        # Get iris positions
-        left_iris_center = self._get_landmark_center(face_landmarks, self.LEFT_IRIS, w, h)
-        right_iris_center = self._get_landmark_center(face_landmarks, self.RIGHT_IRIS, w, h)
+        # Use nose tip as the tracking point (landmark index 1)
+        # This is the most stable single point for head tracking
+        nose_tip = face_landmarks.landmark[1]
         
-        # Get eye boundaries
-        left_eye_center = self._get_landmark_center(face_landmarks, self.LEFT_EYE, w, h)
-        right_eye_center = self._get_landmark_center(face_landmarks, self.RIGHT_EYE, w, h)
+        # Get normalized coordinates (0-1 range)
+        nose_x = nose_tip.x
+        nose_y = nose_tip.y
         
-        # Average both eyes for more stable tracking
-        if left_iris_center and right_iris_center:
-            avg_x = (left_iris_center[0] + right_iris_center[0]) / 2
-            avg_y = (left_iris_center[1] + right_iris_center[1]) / 2
-            
-            # Normalize to 0-1 range (flip x because camera is mirrored)
-            norm_x = 1 - (avg_x / w)
-            norm_y = avg_y / h
-            
-            return (norm_x, norm_y)
+        # The nose position directly maps to screen position
+        # When you move your head left, nose moves left in frame = cursor moves left
+        # When you move your head right, nose moves right in frame = cursor moves right
         
-        return None
+        # Apply calibration to expand/contract the range
+        # Start from center and apply gain
+        head_x = (nose_x - 0.5) * self.gain_x + 0.5 + self.offset_x
+        head_y = (nose_y - 0.5) * self.gain_y + 0.5 + self.offset_y
+        
+        # Clip to valid range
+        head_x = np.clip(head_x, 0, 1)
+        head_y = np.clip(head_y, 0, 1)
+        
+        position = (head_x, head_y)
+        
+        # Apply exponential smoothing for stability
+        if self.prev_gaze and self.smoothing_factor > 0:
+            smooth_x = self.smoothing_factor * self.prev_gaze[0] + (1 - self.smoothing_factor) * position[0]
+            smooth_y = self.smoothing_factor * self.prev_gaze[1] + (1 - self.smoothing_factor) * position[1]
+            position = (smooth_x, smooth_y)
+        
+        self.prev_gaze = position
+        return position
     
-    def _get_landmark_center(self, face_landmarks, indices, w, h):
-        """Calculate center point of multiple landmarks"""
-        points = []
-        for idx in indices:
-            landmark = face_landmarks.landmark[idx]
-            points.append((landmark.x * w, landmark.y * h))
-        
-        if not points:
-            return None
-            
-        center_x = sum(p[0] for p in points) / len(points)
-        center_y = sum(p[1] for p in points) / len(points)
-        return (center_x, center_y)
     
     def draw_debug_info(self, frame, gaze_pos):
-        """Draw eye tracking debug information on frame"""
+        """Draw head tracking debug information on frame"""
         if gaze_pos:
             x, y = gaze_pos
             h, w = frame.shape[:2]
-            # Draw gaze point
-            point_x = int((1 - x) * w)  # Flip back for display
+            # Draw head position (coordinates are already normalized 0-1)
+            point_x = int(x * w)
             point_y = int(y * h)
             cv2.circle(frame, (point_x, point_y), 10, (0, 255, 0), -1)
-            cv2.putText(frame, f"Gaze: ({x:.2f}, {y:.2f})", 
+            cv2.putText(frame, f"Head: ({x:.2f}, {y:.2f})", 
                        (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+            cv2.putText(frame, "Move your head to control cursor", 
+                       (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 1)
         else:
             cv2.putText(frame, "No face detected", 
                        (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)

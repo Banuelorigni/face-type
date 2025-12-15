@@ -180,7 +180,7 @@ class VirtualKeyboard:
             cv2.circle(frame, (gaze_x, gaze_y), 3, (0, 255, 255), -1)
         
         # Draw instructions
-        cv2.putText(frame, "Look at a key for 1.5 seconds to type", 
+        cv2.putText(frame, "Look at a key for 0.5 seconds to type", 
                    (20, keyboard_y - 20), cv2.FONT_HERSHEY_SIMPLEX, 
                    0.6, (200, 200, 200), 1)
         

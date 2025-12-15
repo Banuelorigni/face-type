@@ -1,19 +1,22 @@
-# Face-Type: Eye Tracking Gaze Typing System
+# Face-Type: Head Tracking Typing System
 
 ![Python](https://img.shields.io/badge/python-3.8+-blue.svg)
 ![OpenCV](https://img.shields.io/badge/opencv-4.8-green.svg)
 ![MediaPipe](https://img.shields.io/badge/mediapipe-0.10-orange.svg)
 
-A real-time eye tracking application that enables typing by gazing at a virtual keyboard. Using computer vision and facial landmark detection, Face-Type tracks your eye movements through your webcam and lets you type hands-free!
+A real-time head tracking application that enables typing by moving your head to control a cursor on a virtual keyboard. Using computer vision and facial landmark detection, Face-Type tracks your head position through your webcam and lets you type hands-free!
+
+**Note**: This system uses **head/face position tracking** (not eye gaze tracking) for more reliable and intuitive control.
 
 ## Features
 
-✨ **Real-time Eye Tracking**: Uses MediaPipe Face Mesh for accurate eye position detection
+✨ **Real-time Head Tracking**: Uses MediaPipe Face Mesh to track nose position
 ⌨️ **Virtual Keyboard**: Full QWERTY keyboard with special keys (SPACE, BACKSPACE, CLEAR)
-🎯 **Dwell-Time Typing**: Type by looking at keys for 1.5 seconds
+🎯 **Dwell-Time Typing**: Type by holding cursor on keys for 0.5 seconds
 📊 **Visual Feedback**: Progressive color indicators show typing progress
 🎥 **Live Camera Preview**: Optional camera feed with debug information
 ♿ **Accessibility**: Hands-free typing for accessibility needs
+🎮 **Intuitive Control**: Move your head to move the cursor - simple and natural!
 
 ## Requirements
 

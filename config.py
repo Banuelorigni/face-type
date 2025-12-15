@@ -18,7 +18,7 @@ CAMERA_PREVIEW_HEIGHT = 200
 # ============================================
 # Typing Settings
 # ============================================
-DWELL_TIME = 1.5  # Seconds to hold gaze to activate a key (try 1.0 for faster, 2.0 for more precise)
+DWELL_TIME = 0.5  # Seconds to hold cursor on key to activate (0.5 = fast, 1.0 = moderate, 1.5 = slower)
 SMOOTHING_FACTOR = 0.3  # 0-1, higher = smoother but slower response
 
 # ============================================
@@ -34,6 +34,21 @@ CAMERA_FPS = 30
 # ============================================
 MIN_DETECTION_CONFIDENCE = 0.5  # 0-1, higher = more strict face detection
 MIN_TRACKING_CONFIDENCE = 0.5   # 0-1, higher = more strict tracking
+
+# Head tracking calibration parameters (adjust these for better control)
+# Note: Now using head/face position tracking instead of eye gaze
+GAZE_GAIN_X = 2.0  # Horizontal sensitivity (1.0 = normal, higher = more sensitive)
+GAZE_GAIN_Y = 2.0  # Vertical sensitivity (1.0 = normal, higher = more sensitive)
+GAZE_OFFSET_X = 0.0  # Horizontal offset (-0.2 to 0.2, adjust if cursor is always left/right)
+GAZE_OFFSET_Y = 0.0  # Vertical offset (-0.2 to 0.2, adjust if cursor is always up/down)
+
+# Calibration Guide for Head Tracking:
+# - If cursor doesn't reach edges: INCREASE gain (try 2.5 or 3.0)
+# - If cursor is too sensitive: DECREASE gain (try 1.5 or 1.0)
+# - If cursor is always too far left: INCREASE offset_x (try 0.1)
+# - If cursor is always too far right: DECREASE offset_x (try -0.1)
+# - Same logic for Y axis (up/down)
+# - Move your head left/right/up/down to control the cursor
 
 # ============================================
 # Visual Settings

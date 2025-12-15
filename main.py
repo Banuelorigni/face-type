@@ -41,7 +41,7 @@ class GazeTypingApp:
         print("Face-Type: Gaze Typing System")
         print("=" * 60)
         print("\nInstructions:")
-        print("- Look at a key for 1.5 seconds to type it")
+        print("- Look at a key for 0.5 seconds to type it")
         print("- The key will change color as you gaze at it")
         print("- Use SPACE, BACKSPACE, and CLEAR for special functions")
         print("\nControls:")
